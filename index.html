@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Relatório Gerencial – Análise de Estruturas de Pesquisa</title>
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f1;
+      color: #1a2e1a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ===================== HEADER ===================== */
+    header {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 40%, #388e3c 70%, #43a047 100%);
+      color: #fff;
+      padding: 48px 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 340px; height: 340px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute; bottom: -80px; left: 20%;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #e8f5e9;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 2.4em;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    header h1 span { color: #a5d6a7; }
+    header p.subtitle {
+      font-size: 1.1em;
+      color: #c8e6c9;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+    .header-meta {
+      display: flex; flex-wrap: wrap; gap: 24px; margin-top: 8px;
+    }
+    .header-meta span {
+      background: rgba(0,0,0,0.22);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #e0f2e0;
+    }
+
+    /* ===================== NAV TABS ===================== */
+    .nav-tabs {
+      background: #fff;
+      padding: 0 40px;
+      border-bottom: 3px solid #e0e0e0;
+      display: flex; gap: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+    .nav-tab {
+      padding: 16px 22px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #666;
+      font-size: 14px;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover { color: #2e7d32; border-bottom-color: #a5d6a7; }
+
+    /* ===================== CONTENT ===================== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 60px; }
+    .section { margin-bottom: 56px; }
+    .section-title {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 1.55em; font-weight: 800;
+      color: #1b5e20;
+      margin-bottom: 8px;
+    }
+    .section-title .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3em; flex-shrink: 0;
+    }
+    .section-divider {
+      width: 60px; height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, #2e7d32, #81c784);
+      margin-bottom: 28px;
+    }
+    .section-lead {
+      font-size: 1.05em; color: #555; max-width: 860px;
+      margin-bottom: 24px; line-height: 1.75;
+    }
+
+    /* ===================== EXECUTIVE SUMMARY ===================== */
+    .exec-box {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8f2);
+      border-left: 6px solid #2e7d32;
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .exec-box h3 { font-size: 1.1em; color: #1b5e20; margin-bottom: 10px; }
+    .exec-box p { color: #3a4a3a; line-height: 1.75; }
+    .highlight-box {
+      background: #fff3e0;
+      border-left: 6px solid #ff8f00;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 24px;
+      margin-top: 16px;
+      font-weight: 600; color: #5d3900;
+      font-size: 1.04em;
+    }
+
+    /* ===================== KPI CARDS ===================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+      border-top: 4px solid;
+      transition: transform 0.2s;
+    }
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-card .kpi-icon { font-size: 2em; margin-bottom: 8px; }
+    .kpi-card .kpi-value { font-size: 1.9em; font-weight: 800; }
+    .kpi-card .kpi-label { font-size: 12.5px; color: #777; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ===================== NUCLEUS CARDS ===================== */
+    .nucleus-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px;
+    }
+    .nucleus-card {
+      background: #fff; border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      border-top: 5px solid;
+      position: relative; overflow: hidden;
+    }
+    .nucleus-card::after {
+      content: '';
+      position: absolute; top: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      opacity: 0.06;
+    }
+    .nucleus-tag {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: 12px;
+      font-weight: 700; margin-bottom: 12px;
+    }
+    .nucleus-card h3 { font-size: 1.08em; font-weight: 800; margin-bottom: 6px; }
+    .nucleus-card .mission {
+      font-size: 13px; color: #666; font-style: italic; margin-bottom: 14px;
+      border-left: 3px solid #e0e0e0; padding-left: 10px;
+    }
+    .line-list { list-style: none; padding: 0; }
+    .line-list li {
+      font-size: 13.5px; color: #333; padding: 5px 0;
+      padding-left: 18px; position: relative;
+    }
+    .line-list li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      font-size: 11px; top: 7px;
+    }
+
+    /* ===================== COMPANY REFERENCE CARDS ===================== */
+    .company-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+    }
+    .company-card {
+      background: #fff; border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+      border-left: 5px solid;
+      transition: box-shadow 0.2s;
+    }
+    .company-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
+    .company-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .company-logo-badge {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5em; flex-shrink: 0; color: #fff;
+    }
+    .company-header h3 { font-size: 1.1em; font-weight: 800; }
+    .company-header .sector-tag {
+      font-size: 11.5px; color: #888; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .company-struct-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .company-card p { font-size: 13.5px; color: #555; line-height: 1.65; margin-bottom: 10px; }
+    .company-lesson {
+      background: #f5f5f5; border-radius: 8px;
+      padding: 10px 12px; font-size: 13px; color: #333;
+    }
+    .company-lesson strong { color: #1b5e20; }
+
+    /* ===================== ALTERNATIVES ===================== */
+    .alt-card {
+      background: #fff; border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+      margin-bottom: 28px;
+      position: relative; overflow: hidden;
+    }
+    .alt-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 6px;
+    }
+    .alt-num {
+      position: absolute; top: 24px; right: 28px;
+      font-size: 3.5em; font-weight: 900;
+      opacity: 0.06;
+    }
+    .alt-title {
+      font-size: 1.3em; font-weight: 800; margin-bottom: 6px;
+    }
+    .alt-subtitle { font-size: 13.5px; color: #888; margin-bottom: 18px; }
+    .alt-desc { font-size: 14.5px; color: #444; line-height: 1.75; margin-bottom: 22px; }
+    .pros-cons {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    @media (max-width: 640px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pros-box, .cons-box {
+      border-radius: 12px; padding: 18px;
+    }
+    .pros-box { background: #f1f8f2; border: 1.5px solid #a5d6a7; }
+    .cons-box { background: #fff8f0; border: 1.5px solid #ffcc80; }
+    .pros-box h4 { color: #2e7d32; margin-bottom: 10px; font-size: 14px; }
+    .cons-box h4 { color: #e65100; margin-bottom: 10px; font-size: 14px; }
+    .pros-box ul, .cons-box ul { list-style: none; padding: 0; }
+    .pros-box li, .cons-box li {
+      font-size: 13.5px; padding: 5px 0; padding-left: 20px;
+      position: relative; color: #333; line-height: 1.55;
+    }
+    .pros-box li::before { content: '✔'; position: absolute; left: 0; color: #2e7d32; font-size: 12px; top: 6px; }
+    .cons-box li::before { content: '✘'; position: absolute; left: 0; color: #e65100; font-size: 12px; top: 6px; }
+    .rating-bar {
+      margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid #eee;
+    }
+    .rating-bar-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 7px;
+    }
+    .rating-bar-row span:first-child { font-size: 12.5px; color: #666; width: 160px; flex-shrink: 0; }
+    .bar-track { flex: 1; background: #eee; border-radius: 10px; height: 8px; }
+    .bar-fill { height: 8px; border-radius: 10px; }
+    .rating-bar-row span:last-child { font-size: 12px; font-weight: 700; width: 30px; text-align: right; }
+
+    /* ===================== COMPARISON TABLE ===================== */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: #fff; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    }
+    thead { background: linear-gradient(90deg, #1b5e20, #2e7d32); }
+    thead th {
+      color: #fff; padding: 15px 18px;
+      text-align: left; font-size: 13px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    tbody tr { border-bottom: 1px solid #f0f0f0; transition: background 0.15s; }
+    tbody tr:hover { background: #f9fbf9; }
+    tbody td { padding: 13px 18px; font-size: 13.5px; color: #333; vertical-align: top; }
+    .tag-th { background: #e8f5e9; font-weight: 700; color: #1b5e20; }
+    .score-cell { text-align: center; }
+    .score-dot {
+      display: inline-block; width: 28px; height: 28px;
+      border-radius: 50%; line-height: 28px;
+      font-size: 13px; font-weight: 700; color: #fff;
+    }
+    .s-high { background: #2e7d32; }
+    .s-mid  { background: #f9a825; }
+    .s-low  { background: #c62828; }
+
+    /* ===================== RECOMMENDATION ===================== */
+    .rec-box {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32, #388e3c);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      position: relative; overflow: hidden;
+    }
+    .rec-box::before {
+      content: '★';
+      position: absolute; bottom: -20px; right: 20px;
+      font-size: 10em; opacity: 0.05;
+    }
+    .rec-box h2 { font-size: 1.7em; font-weight: 800; margin-bottom: 14px; }
+    .rec-box h2 span { color: #a5d6a7; }
+    .rec-box p { color: #c8e6c9; line-height: 1.75; max-width: 800px; margin-bottom: 16px; font-size: 1.04em; }
+    .rec-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;
+      margin-top: 24px;
+    }
+    .rec-step {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .rec-step .step-num {
+      font-size: 2em; font-weight: 900; color: #a5d6a7; margin-bottom: 8px;
+    }
+    .rec-step h4 { font-size: 14px; margin-bottom: 6px; }
+    .rec-step p { font-size: 13px; color: #b9dfb9; margin: 0; }
+
+    /* ===================== MATRIX HYBRID ===================== */
+    .matrix-visual {
+      background: #fff; border-radius: 16px;
+      padding: 32px; box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+      overflow-x: auto;
+    }
+    .matrix-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    .matrix-table th, .matrix-table td { padding: 12px 16px; border: 2px solid #e8f5e9; text-align: center; font-size: 13px; }
+    .matrix-table thead th { background: #1b5e20; color: #fff; font-weight: 700; }
+    .matrix-table .row-head { background: #e8f5e9; font-weight: 700; color: #1b5e20; text-align: left; }
+    .matrix-cell { background: #f1f8f2; color: #2e7d32; font-weight: 600; border-radius: 6px; }
+    .matrix-empty { color: #ccc; }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: #1b5e20;
+      color: #a5d6a7;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+    }
+    footer strong { color: #fff; }
+
+    /* ===================== UTILITIES ===================== */
+    .badge {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: 12px; font-weight: 700;
+    }
+    .green  { color: #1b5e20; background: #e8f5e9; }
+    .orange { color: #e65100; background: #fff3e0; }
+    .blue   { color: #0d47a1; background: #e3f2fd; }
+    .purple { color: #4a148c; background: #f3e5f5; }
+    .red    { color: #b71c1c; background: #ffebee; }
+    .teal   { color: #004d40; background: #e0f2f1; }
+    .amber  { color: #ff6f00; background: #fff8e1; }
+    .indigo { color: #1a237e; background: #e8eaf6; }
+
+    .mt2 { margin-top: 8px; }
+    .mt4 { margin-top: 16px; }
+    .mb2 { margin-bottom: 8px; }
+
+    .callout {
+      background: #e3f2fd;
+      border-left: 5px solid #1565c0;
+      border-radius: 0 10px 10px 0;
+      padding: 16px 22px;
+      margin-top: 20px;
+    }
+    .callout p { color: #0d3b7a; font-size: 14px; line-height: 1.7; }
+
+    @media (max-width: 760px) {
+      header h1 { font-size: 1.6em; }
+      .container { padding: 24px 14px 40px; }
+      .alt-num { font-size: 2em; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =================== HEADER =================== -->
+<header>
+  <div class="header-badge">Relatório Gerencial Confidencial</div>
+  <h1>Análise de <span>Estruturas Organizacionais</span><br>para Unidade de Pesquisa Agrícola</h1>
+  <p class="subtitle">
+    Benchmarking com empresas líderes globais e recomendação estratégica para reestruturação dos
+    núcleos temáticos de pesquisa em mandioca e fruticultura tropical.
+  </p>
+  <div class="header-meta">
+    <span>📅 Março de 2026</span>
+    <span>🌿 Culturas: Mandioca, Citros, Banana, Mamão, Abacaxi, Maracujá</span>
+    <span>🔬 Foco: PD&amp;I Agropecuária</span>
+    <span>📊 Uso: Direção da Unidade</span>
+  </div>
+</header>
+
+<!-- =================== NAV TABS =================== -->
+<div class="nav-tabs">
+  <div class="nav-tab">📋 Sumário Executivo</div>
+  <div class="nav-tab">🏛️ Estrutura Atual</div>
+  <div class="nav-tab">🌐 Benchmarking</div>
+  <div class="nav-tab">⚖️ Alternativas</div>
+  <div class="nav-tab">🏆 Recomendação</div>
+</div>
+
+<!-- =================== MAIN CONTENT =================== -->
+<div class="container">
+
+  <!-- ======== SECTION 1: SUMÁRIO EXECUTIVO ======== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#e8f5e9;">📋</div>
+      Sumário Executivo
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border-color:#2e7d32;">
+        <div class="kpi-icon">🔬</div>
+        <div class="kpi-value" style="color:#2e7d32;">3</div>
+        <div class="kpi-label">Núcleos Temáticos Atuais</div>
+      </div>
+      <div class="kpi-card" style="border-color:#1565c0;">
+        <div class="kpi-icon">🌱</div>
+        <div class="kpi-value" style="color:#1565c0;">7</div>
+        <div class="kpi-label">Culturas Pesquisadas</div>
+      </div>
+      <div class="kpi-card" style="border-color:#f9a825;">
+        <div class="kpi-icon">🏭</div>
+        <div class="kpi-value" style="color:#f9a825;">8</div>
+        <div class="kpi-label">Empresas Analisadas</div>
+      </div>
+      <div class="kpi-card" style="border-color:#6a1b9a;">
+        <div class="kpi-icon">⚖️</div>
+        <div class="kpi-value" style="color:#6a1b9a;">3</div>
+        <div class="kpi-label">Alternativas Avaliadas</div>
+      </div>
+      <div class="kpi-card" style="border-color:#c62828;">
+        <div class="kpi-icon">🏆</div>
+        <div class="kpi-value" style="color:#c62828;">1</div>
+        <div class="kpi-label">Modelo Recomendado</div>
+      </div>
+    </div>
+
+    <div class="exec-box">
+      <h3>📌 Contexto e Objetivo</h3>
+      <p>
+        A Unidade de Pesquisa Agrícola em Mandioca e Fruticultura Tropical opera com três núcleos temáticos
+        (Nugene, Renai e Sisagre), cada um supervisionado por um pesquisador. A direção da Unidade considera
+        reagrupar esses núcleos em áreas por cultura (mandioca, citros, banana etc.) ou por região geográfica,
+        com um pesquisador-líder em cada área. Este relatório analisa as três alternativas estruturais à luz de
+        benchmarkings com empresas globais de pesquisa agrícola, tecnológica e industrial.
+      </p>
+    </div>
+    <div class="exec-box" style="border-left-color:#1565c0; background: linear-gradient(135deg,#e3f2fd,#f0f7ff); margin-top:14px;">
+      <h3>🔍 Metodologia de Análise</h3>
+      <p>
+        Foram analisadas as estruturas organizacionais de P&amp;D de oito empresas referência:
+        <strong>Bayer CropScience, Syngenta, Corteva Agriscience, DuPont, Google (Alphabet), Microsoft,
+        General Electric (GE) e Solvay</strong>. Os critérios de avaliação incluíram: tipo de estrutura adotada,
+        modelo de liderança, integração temática vs. produto, gestão do conhecimento e eficiência na entrega de resultados.
+      </p>
+    </div>
+    <div class="highlight-box">
+      ⭐ <strong>Recomendação Principal:</strong> A análise aponta para a adoção de um modelo
+      <u>Matricial Híbrido</u> — mantendo os núcleos temáticos como centros de excelência, mas introduzindo
+      coordenadores por cultura/produto com papel integrador — inspirado no modelo utilizado por
+      <strong>Syngenta</strong> e alinhado à prática do sistema CGIAR internacional.
+    </div>
+  </div>
+
+  <!-- ======== SECTION 2: ESTRUTURA ATUAL ======== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#e3f2fd;">🏛️</div>
+      Estrutura Atual da Unidade
+    </div>
+    <div class="section-divider"></div>
+    <p class="section-lead">
+      A Unidade organiza sua pesquisa em três Núcleos Temáticos (NTs), cada um com missão, linhas de pesquisa
+      e liderança de um pesquisador-supervisor. As culturas (mandioca, citros, banana, mamão, abacaxi, maracujá
+      e culturas de oportunidade) permeiam transversalmente os três núcleos.
+    </p>
+
+    <div class="nucleus-grid">
+      <!-- NUGENE -->
+      <div class="nucleus-card" style="border-top-color:#2e7d32;">
+        <div class="nucleus-card::after" style="background:#2e7d32;"></div>
+        <span class="nucleus-tag" style="background:#e8f5e9; color:#1b5e20;">NT 1 — NUGENE</span>
+        <h3>Núcleo de Recursos Genéticos e Desenvolvimento de Variedades</h3>
+        <p class="mission">
+          "Gerar e adaptar tecnologias para promover inovações quanto ao uso dos recursos genéticos,
+          biologia avançada e desenvolvimento de variedades visando a sustentabilidade da fruticultura
+          e mandiocultura."
+        </p>
+        <p style="font-size:13px; font-weight:700; color:#2e7d32; margin-bottom:6px;">📌 Linhas Prioritárias:</p>
+        <ul class="line-list">
+          <li>Caracterização e pré-melhoramento de germoplasma</li>
+          <li>Desenvolvimento de cultivares resistentes a fatores bióticos e abióticos</li>
+          <li>Bioprospecção e novos usos de recursos genéticos</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <span class="badge green">Melhoramento Genético</span>
+          <span class="badge teal">Biotecnologia</span>
+          <span class="badge blue">Bioprospecção</span>
+        </div>
+      </div>
+
+      <!-- RENAI -->
+      <div class="nucleus-card" style="border-top-color:#00897b;">
+        <span class="nucleus-tag" style="background:#e0f2f1; color:#004d40;">NT 2 — RENAI</span>
+        <h3>Núcleo de Manejo dos Recursos Naturais</h3>
+        <p class="mission">
+          "Gerar, adaptar tecnologias e desenvolver inovações que busquem preservar recursos naturais,
+          otimizando os serviços ambientais na redução do uso de agroquímicos nos sistemas produtivos
+          de mandioca e fruteiras."
+        </p>
+        <p style="font-size:13px; font-weight:700; color:#00897b; margin-bottom:6px;">📌 Linhas Prioritárias:</p>
+        <ul class="line-list">
+          <li>Manejo e conservação do solo e da água</li>
+          <li>Manejo integrado de pragas / controle biológico</li>
+          <li>Aproveitamento de resíduos e preservação de recursos naturais</li>
+          <li>Alelopatia, bioherbicidas, bioinseticidas, biofungicidas</li>
+          <li>Cenários climáticos futuros</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <span class="badge teal">Sustentabilidade</span>
+          <span class="badge green">MIP/Controle Bio.</span>
+          <span class="badge blue">Clima</span>
+        </div>
+      </div>
+
+      <!-- SISAGRE -->
+      <div class="nucleus-card" style="border-top-color:#1565c0;">
+        <span class="nucleus-tag" style="background:#e3f2fd; color:#0d47a1;">NT 3 — SISAGRE</span>
+        <h3>Núcleo de Sistemas de Produção e Agregação de Valor</h3>
+        <p class="mission">
+          "Gerar, adaptar tecnologias e desenvolver inovações para os sistemas de produção de fruteiras
+          e mandioca e agregação de valor a estes produtos."
+        </p>
+        <p style="font-size:13px; font-weight:700; color:#1565c0; margin-bottom:6px;">📌 Linhas Prioritárias:</p>
+        <ul class="line-list">
+          <li>Novos sistemas de produção para fruteiras e mandioca</li>
+          <li>Manejo integrado de pragas-chave adaptadas a sistemas sustentáveis</li>
+          <li>Tecnologias pós-colheita e redução de perdas e desperdícios</li>
+          <li>Agregação de valor às variedades geradas/lançadas</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <span class="badge blue">Sistemas Produtivos</span>
+          <span class="badge orange">Pós-Colheita</span>
+          <span class="badge purple">Agregação de Valor</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>
+        <strong>📎 Observação Estratégica:</strong> Os três núcleos operam de forma temática, sendo cada pesquisador
+        uma autoridade disciplinar. As sete culturas (mandioca, citros, banana, mamão, abacaxi, maracujá e culturas
+        de oportunidade) são trabalhadas de forma transversal — o que pode gerar tanto sinergia quanto falta
+        de foco e acumulação de demandas nos pesquisadores.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======== SECTION 3: BENCHMARKING ======== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#fff3e0;">🌐</div>
+      Benchmarking com Empresas Referência
+    </div>
+    <div class="section-divider"></div>
+    <p class="section-lead">
+      Oito empresas líderes em pesquisa agrícola, tecnológica e industrial foram analisadas quanto ao seu
+      modelo de organização de P&amp;D. Os resultados revelam tendências convergentes em favor de estruturas
+      híbridas ou matriciais, superando modelos puramente funcionais ou regionais.
+    </p>
+
+    <div class="company-grid">
+
+      <!-- BAYER -->
+      <div class="company-card" style="border-left-color:#cc0000;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#cc0000,#e53935);">🌾</div>
+          <div>
+            <h3>Bayer CropScience</h3>
+            <div class="sector-tag">Agropesquisa · Alemanha</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#fce4ec; color:#880e4f;">🧬 Temática por Disciplina + Produto</span>
+        <p>
+          O P&amp;D da Bayer é organizado por <strong>disciplinas tecnológicas</strong>: Melhoramento &amp; Breeding,
+          Edição Genômica, Biotecnologia, Proteção de Cultivos e Ag Digital. Cada área se aplica a múltiplas culturas
+          (soja, milho, canola etc.), integrando mais de 75 projetos-chave no pipeline global.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> Excelência temática centralizada com aplicação multicultura via plataformas tecnológicas compartilhadas.
+        </div>
+      </div>
+
+      <!-- SYNGENTA -->
+      <div class="company-card" style="border-left-color:#00796b;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#00796b,#00acc1);">🌿</div>
+          <div>
+            <h3>Syngenta</h3>
+            <div class="sector-tag">Agropesquisa · Suíça/China</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#e0f2f1; color:#004d40;">🔀 Matricial (Função × Projeto)</span>
+        <p>
+          A Syngenta usa <strong>estrutura matricial</strong>: combina áreas funcionais (P&amp;D, Supply, Marketing)
+          com equipes de projeto multidisciplinares. Pesquisadores de diferentes especialidades formam times por
+          projeto, maximizando talentos e acelerando a inovação.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> A matriz permite especialização temática sem perder foco na entrega de produtos. Cada projeto reúne as três dimensões: genética, agronômica e comercial.
+        </div>
+      </div>
+
+      <!-- CORTEVA -->
+      <div class="company-card" style="border-left-color:#1565c0;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#1565c0,#42a5f5);">🌽</div>
+          <div>
+            <h3>Corteva Agriscience</h3>
+            <div class="sector-tag">Agropesquisa · EUA</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#e3f2fd; color:#0d47a1;">🔀 Segmentos × Geográfico</span>
+        <p>
+          A Corteva (fusão DuPont Pioneer + Dow AgroSciences) organiza seu P&amp;D em <strong>dois grandes
+          segmentos</strong>: Sementes e Proteção de Cultivos, com execução geográfica adaptada por região.
+          Simplificou sua estrutura em 2022 para focar em culturas e geografias com vantagem competitiva.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> Foco estratégico em culturas-chave + descentralização regional. Evita "diluição" de esforços em culturas sem retorno competitivo.
+        </div>
+      </div>
+
+      <!-- DUPONT -->
+      <div class="company-card" style="border-left-color:#4a148c;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#4a148c,#7b1fa2);">⚗️</div>
+          <div>
+            <h3>DuPont</h3>
+            <div class="sector-tag">Química/Ciências · EUA</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#f3e5f5; color:#4a148c;">⚖️ Central → Divisional (Híbrido)</span>
+        <p>
+          A DuPont passou por um ciclo histórico: de P&amp;D centralizado (Central Research Lab) para
+          <strong>pesquisa descentralizada por divisão de negócio</strong>, e finalmente a um modelo
+          híbrido onde há pesquisa central em plataformas e pesquisa aplicada nas divisões.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> A pesquisa básica/plataforma se beneficia de centralização; a pesquisa aplicada ganha com descentralização por produto/negócio.
+        </div>
+      </div>
+
+      <!-- GOOGLE -->
+      <div class="company-card" style="border-left-color:#1a73e8;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#1a73e8,#34a853);">🔍</div>
+          <div>
+            <h3>Google / Alphabet</h3>
+            <div class="sector-tag">Tecnologia · EUA</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#e8f0fe; color:#1a73e8;">🔀 Matricial (Função × Produto, Flat)</span>
+        <p>
+          O Google combina <strong>grupos funcionais</strong> (Engenharia, Marketing, Jurídico) com
+          <strong>grupos por produto</strong> (Search, Cloud, IA, YouTube). A estrutura plana elimina
+          camadas hierárquicas, favorecendo comunicação direta e inovação acelerada.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> Flatness reduz burocracia. Times multidisciplinares por produto criam senso de missão. Aplicável à pesquisa por cultura: cada cultura teria um "dono" integrador.
+        </div>
+      </div>
+
+      <!-- MICROSOFT -->
+      <div class="company-card" style="border-left-color:#00a4ef;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#00a4ef,#0078d4);">💻</div>
+          <div>
+            <h3>Microsoft Research</h3>
+            <div class="sector-tag">Tecnologia · EUA/Global</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#e1f5fe; color:#0277bd;">🌍 Labs Regionais + Missões Temáticas</span>
+        <p>
+          O Microsoft Research opera como <strong>rede de laboratórios regionais</strong> (Redmond, Cambridge,
+          Índia, China) com <strong>grupos temáticos transversais</strong> (IA, Saúde, Computação Quântica).
+          Combina autonomia local com coerência estratégica global.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> O modelo regional com grupos temáticos transversais é eficiente quando há diversidade geoclimática relevante. Relevante para unidades com atuação em múltiplos biomas.
+        </div>
+      </div>
+
+      <!-- GE -->
+      <div class="company-card" style="border-left-color:#ff6f00;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#ff6f00,#f57c00);">⚡</div>
+          <div>
+            <h3>General Electric (GE)</h3>
+            <div class="sector-tag">Industrial · EUA</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#fff3e0; color:#e65100;">📦 Divisional (Por Produto/Setor)</span>
+        <p>
+          A GE adota <strong>estrutura divisional</strong>: cada unidade de negócio (Energia, Saúde, Aviação)
+          tem seu próprio P&amp;D. O GE Research (antes GE Global Research) serve como laboratório central de
+          plataformas tecnológicas compartilhadas entre as divisões.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> Divisões por produto garantem foco, mas podem criar redundâncias. Um laboratório central compartilhado resolve as sinergias metodológicas.
+        </div>
+      </div>
+
+      <!-- SOLVAY -->
+      <div class="company-card" style="border-left-color:#00838f;">
+        <div class="company-header">
+          <div class="company-logo-badge" style="background:linear-gradient(135deg,#00838f,#0097a7);">🧪</div>
+          <div>
+            <h3>Solvay</h3>
+            <div class="sector-tag">Química Especialidades · Bélgica</div>
+          </div>
+        </div>
+        <span class="company-struct-badge" style="background:#e0f7fa; color:#006064;">🔀 Inovação Aberta + Temática</span>
+        <p>
+          A Solvay organiza P&amp;D em torno de <strong>plataformas tecnológicas temáticas</strong> (polímeros,
+          compósitos, eletrônica etc.) com forte <strong>abertura à inovação colaborativa</strong>
+          (parcerias com universidades, startups, centros de pesquisa). Um campus integrado une laboratórios
+          e escritórios para favorecer troca de conhecimento.
+        </p>
+        <div class="company-lesson">
+          <strong>💡 Lição:</strong> Organização por plataformas tecnológicas (equivalente ao temático) com abertura à inovação externa acelera resultados e amplia impacto.
+        </div>
+      </div>
+
+    </div><!-- /company-grid -->
+
+    <!-- SYNTHESIS TABLE -->
+    <div style="margin-top:40px;">
+      <h3 style="color:#1b5e20; font-size:1.2em; font-weight:800; margin-bottom:16px;">
+        📊 Síntese: Tipos de Estrutura Adotados pelas Empresas Analisadas
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>Setor</th>
+              <th>Tipo de Estrutura P&amp;D</th>
+              <th>Foco Primário</th>
+              <th>Relevância para a Unidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bayer CropScience</strong></td>
+              <td><span class="badge green">Agro</span></td>
+              <td>Temática por Disciplina</td>
+              <td>Plataformas tecnológicas (breeding, biotech)</td>
+              <td><span class="score-dot s-high">Alta</span></td>
+            </tr>
+            <tr>
+              <td><strong>Syngenta</strong></td>
+              <td><span class="badge green">Agro</span></td>
+              <td>Matricial (Funcional × Projeto)</td>
+              <td>Projetos multidisciplinares por produto</td>
+              <td><span class="score-dot s-high">Alta</span></td>
+            </tr>
+            <tr>
+              <td><strong>Corteva</strong></td>
+              <td><span class="badge green">Agro</span></td>
+              <td>Segmentos + Regional</td>
+              <td>Culturas estratégicas por região</td>
+              <td><span class="score-dot s-high">Alta</span></td>
+            </tr>
+            <tr>
+              <td><strong>DuPont</strong></td>
+              <td><span class="badge orange">Química</span></td>
+              <td>Híbrido (Central + Divisional)</td>
+              <td>Pesquisa básica central + aplicada divisional</td>
+              <td><span class="score-dot s-mid">Média</span></td>
+            </tr>
+            <tr>
+              <td><strong>Google / Alphabet</strong></td>
+              <td><span class="badge blue">Tecnologia</span></td>
+              <td>Matricial (Funcional × Produto, Flat)</td>
+              <td>Produto como centro da inovação</td>
+              <td><span class="score-dot s-mid">Média</span></td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft Research</strong></td>
+              <td><span class="badge blue">Tecnologia</span></td>
+              <td>Labs Regionais + Missões Temáticas</td>
+              <td>Autonomia regional + coerência global</td>
+              <td><span class="score-dot s-mid">Média</span></td>
+            </tr>
+            <tr>
+              <td><strong>General Electric</strong></td>
+              <td><span class="badge amber">Industrial</span></td>
+              <td>Divisional + Lab Central</td>
+              <td>Autonomia por produto com plataforma central</td>
+              <td><span class="score-dot s-low">Baixa</span></td>
+            </tr>
+            <tr>
+              <td><strong>Solvay</strong></td>
+              <td><span class="badge orange">Química</span></td>
+              <td>Temática + Inovação Aberta</td>
+              <td>Plataformas tecnológicas + parcerias externas</td>
+              <td><span class="score-dot s-mid">Média</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout" style="background:#e8f5e9; border-left-color:#2e7d32;">
+      <p>
+        <strong>📎 Tendência Global:</strong> Das oito empresas analisadas, <strong>seis adotam alguma forma de
+        estrutura matricial ou híbrida</strong>, combinando excelência temática/funcional com foco em
+        produto/mercado. A estrutura puramente funcional/temática, sem mecanismo integrador por produto,
+        aparece apenas em empresas de menor diversidade de portfólio. A estrutura regional pura é rara
+        e está restrita a empresas com forte diversidade geográfica de operações.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======== SECTION 4: ALTERNATIVAS ======== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#f3e5f5;">⚖️</div>
+      Análise das Alternativas Estruturais
+    </div>
+    <div class="section-divider"></div>
+    <p class="section-lead">
+      A seguir são apresentadas e avaliadas as três alternativas de estrutura organizacional para a
+      reestruturação dos núcleos de pesquisa da Unidade. Cada alternativa é descrita, fundamentada em
+      referências do benchmarking e detalhada em vantagens e desvantagens.
+    </p>
+
+    <!-- ALTERNATIVA 1: TEMÁTICA -->
+    <div class="alt-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#2e7d32,#81c784);border-radius:18px 18px 0 0;"></div>
+      <div class="alt-num" style="color:#2e7d32;">1</div>
+      <div class="alt-title" style="color:#1b5e20;">
+        🔬 Alternativa 1 — Estrutura Temática (Manutenção e Aperfeiçoamento)
+      </div>
+      <div class="alt-subtitle">
+        Modelo atual: Nugene · Renai · Sisagre — com eventuais ajustes de missão e reforço da integração
+      </div>
+      <div class="alt-desc">
+        Neste modelo, a Unidade mantém seus três núcleos organizados por tema/disciplina:
+        <strong>(1) Recursos Genéticos e Variedades (Nugene)</strong>,
+        <strong>(2) Manejo de Recursos Naturais (Renai)</strong> e
+        <strong>(3) Sistemas de Produção e Agregação de Valor (Sisagre)</strong>.
+        Cada núcleo agrupa pesquisadores de especialidade semelhante, formando massa crítica em disciplinas.
+        As culturas são atendidas de forma transversal por projetos que mobilizam pesquisadores dos três núcleos.
+        <br><br>
+        <strong>Analogia empresarial:</strong> Bayer CropScience (excelência disciplinar em Breeding, Biotech,
+        Crop Protection), Solvay (plataformas tecnológicas temáticas) e DuPont (pesquisa básica centralizada).
+      </div>
+      <div class="pros-cons">
+        <div class="pros-box">
+          <h4>✅ Vantagens</h4>
+          <ul>
+            <li>Concentra massa crítica de especialistas por tema, potencializando a excelência disciplinar</li>
+            <li>Evita duplicação de infraestrutura, equipamentos e metodologias entre as culturas</li>
+            <li>Favorece pesquisa básica e de plataforma com aplicação multicultura</li>
+            <li>Compartilhamento de conhecimento entre pesquisadores da mesma especialidade</li>
+            <li>Estrutura familiar e consolidada — menor resistência a mudanças</li>
+            <li>Gestão simplificada com três líderes claros e missões bem definidas</li>
+            <li>Alinhado ao modelo temático bem-sucedido da Embrapa em outras unidades</li>
+          </ul>
+        </div>
+        <div class="cons-box">
+          <h4>❌ Desvantagens</h4>
+          <ul>
+            <li>Risco de "silos disciplinares" — dificuldade de integração entre os núcleos</li>
+            <li>Nenhuma cultura tem um "dono" ou responsável pelo conjunto de sua cadeia produtiva</li>
+            <li>Pode gerar competição por recursos entre núcleos que atendem as mesmas culturas</li>
+            <li>Dificuldade de comunicação dos resultados ao cliente final por cultura</li>
+            <li>Pesquisadores podem perder visão sistêmica da cadeia produtiva de cada cultura</li>
+            <li>Menor responsabilização de entregas específicas por cultura</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rating-bar">
+        <div class="rating-bar-row">
+          <span>Especialização técnica</span>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;background:#2e7d32;"></div></div>
+          <span style="color:#2e7d32;">9/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Foco no produto/cultura</span>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">4/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Eficiência de recursos</span>
+          <div class="bar-track"><div class="bar-fill" style="width:85%;background:#2e7d32;"></div></div>
+          <span style="color:#2e7d32;">8.5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Orientação ao mercado</span>
+          <div class="bar-track"><div class="bar-fill" style="width:50%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Facilidade de implementação</span>
+          <div class="bar-track"><div class="bar-fill" style="width:95%;background:#2e7d32;"></div></div>
+          <span style="color:#2e7d32;">9.5/10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALTERNATIVA 2: REGIONAL -->
+    <div class="alt-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#1565c0,#42a5f5);border-radius:18px 18px 0 0;"></div>
+      <div class="alt-num" style="color:#1565c0;">2</div>
+      <div class="alt-title" style="color:#0d47a1;">
+        🗺️ Alternativa 2 — Estrutura Regional
+      </div>
+      <div class="alt-subtitle">
+        Áreas organizadas por região ou polo geográfico de atuação, cada uma com um pesquisador-líder
+      </div>
+      <div class="alt-desc">
+        Neste modelo, a Unidade reorganizaria suas equipes em <strong>áreas geográficas</strong>
+        (ex.: Nordeste Semiárido, Bahia/Sudeste, Amazônia/Norte). Cada área-líder coordenaria pesquisadores de
+        diferentes disciplinas para atender às culturas prioritárias da sua região. A lógica é que as demandas
+        agronômicas, climáticas e sociais diferem significativamente entre os polos produtivos.
+        <br><br>
+        <strong>Analogia empresarial:</strong> Microsoft Research (labs regionais com missões temáticas locais),
+        Corteva (execução regional adaptada por bioma/mercado) e, na pesquisa agrícola internacional, a FAO e o
+        CGIAR que organizam alguns programas por região geoclimática.
+      </div>
+      <div class="pros-cons">
+        <div class="pros-box">
+          <h4>✅ Vantagens</h4>
+          <ul>
+            <li>Maior proximidade com as demandas dos produtores e das cadeias produtivas locais</li>
+            <li>Melhor adaptação às condições agronômicas, climáticas e socioeconômicas regionais</li>
+            <li>Facilita parcerias com estaduais de pesquisa (EPAGRI, IAC, PESAGRO etc.) e com o setor privado local</li>
+            <li>O líder regional tem visão integrada de todas as culturas do seu território</li>
+            <li>Resposta mais rápida a demandas locais emergentes (pragas, eventos climáticos)</li>
+          </ul>
+        </div>
+        <div class="cons-box">
+          <h4>❌ Desvantagens</h4>
+          <ul>
+            <li>Alta duplicação de infraestrutura, equipamentos e esforços de P&amp;D entre as regiões</li>
+            <li>Fragmentação da massa crítica disciplinar (ex.: poucos geneticistas por região)</li>
+            <li>Dependência excessiva do perfil do pesquisador-líder regional</li>
+            <li>Enfraquecimento de pesquisa básica e de plataformas tecnológicas transversais</li>
+            <li>Dificuldade de governança nacional coerente das linhas de pesquisa</li>
+            <li>Risco de perda de identidade científica da Unidade como centro de excelência nacional</li>
+            <li>Pouco adequado para uma unidade de pesquisa sem escritórios regionais fisicamente estabelecidos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rating-bar">
+        <div class="rating-bar-row">
+          <span>Especialização técnica</span>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:#c62828;"></div></div>
+          <span style="color:#c62828;">4/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Foco no produto/cultura</span>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">6/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Eficiência de recursos</span>
+          <div class="bar-track"><div class="bar-fill" style="width:35%;background:#c62828;"></div></div>
+          <span style="color:#c62828;">3.5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Orientação ao mercado</span>
+          <div class="bar-track"><div class="bar-fill" style="width:75%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">7.5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Facilidade de implementação</span>
+          <div class="bar-track"><div class="bar-fill" style="width:30%;background:#c62828;"></div></div>
+          <span style="color:#c62828;">3/10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALTERNATIVA 3: POR PRODUTO/CULTURA -->
+    <div class="alt-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#f57f17,#ffca28);border-radius:18px 18px 0 0;"></div>
+      <div class="alt-num" style="color:#f57f17;">3</div>
+      <div class="alt-title" style="color:#f57f17;">
+        🌿 Alternativa 3 — Estrutura por Produto/Cultura
+      </div>
+      <div class="alt-subtitle">
+        Áreas organizadas por cultura estratégica: Mandioca · Citros · Banana · Mamão · Abacaxi e Maracujá
+      </div>
+      <div class="alt-desc">
+        Neste modelo, a Unidade seria reorganizada em <strong>áreas por cultura ou grupo de culturas afins</strong>:
+        ex.: (1) Mandioca, (2) Citros, (3) Banana, (4) Mamão, (5) Abacaxi &amp; Maracujá. Cada área teria um
+        pesquisador-líder responsável por todas as linhas de pesquisa pertinentes àquela cultura — desde
+        melhoramento genético até pós-colheita e agregação de valor.
+        <br><br>
+        <strong>Analogia empresarial:</strong> CGIAR/CIMMYT (dedicado ao milho e trigo), IRRI (arroz), Corteva
+        (foco em milho e soja como culturas-âncora), divisões da GE por setor/produto. Na tecnologia, equivale
+        às divisões de produto do Google (YouTube, Search, Cloud — cada uma com seu VP e time completo).
+      </div>
+      <div class="pros-cons">
+        <div class="pros-box">
+          <h4>✅ Vantagens</h4>
+          <ul>
+            <li>Foco e responsabilização clara: cada líder é o "embaixador" da sua cultura junto ao mercado</li>
+            <li>Visão integrada da cadeia produtiva de cada cultura (do germoplasma à pós-colheita)</li>
+            <li>Facilita articulação com cadeias produtivas, associações de produtores e agroindústria</li>
+            <li>Maior visibilidade e identidade da pesquisa para cada setor agroindustrial</li>
+            <li>Modelo utilizado com sucesso nos maiores centros internacionais (CIMMYT, IRRI)</li>
+            <li>Simplifica a comunicação dos resultados por cultura/produto</li>
+            <li>Facilita a captação de recursos externos por cadeia produtiva (FundoCitrus, ABACITRUS etc.)</li>
+          </ul>
+        </div>
+        <div class="cons-box">
+          <h4>❌ Desvantagens</h4>
+          <ul>
+            <li>Fragmentação da massa crítica temática: geneticistas, por exemplo, ficam espalhados por áreas</li>
+            <li>Alta duplicação de esforços metodológicos (cada cultura precisaria de pesquisadores em todas as disciplinas)</li>
+            <li>Risco de redundância de pesquisa básica e de metodologias analíticas (biologia molecular, solos etc.)</li>
+            <li>Pesquisadores podem ficar sobrecarregados com o escopo amplo de uma cultura inteira</li>
+            <li>Dificuldade de sinergias entre culturas com problemas fitossanitários em comum</li>
+            <li>Liderança de pesquisadores talentosos em disciplinas específicas pode ser subutilizada</li>
+            <li>Exige número mínimo de pesquisadores por cultura para ser viável — risco com culturas menores</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rating-bar">
+        <div class="rating-bar-row">
+          <span>Especialização técnica</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">5.5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Foco no produto/cultura</span>
+          <div class="bar-track"><div class="bar-fill" style="width:95%;background:#2e7d32;"></div></div>
+          <span style="color:#2e7d32;">9.5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Eficiência de recursos</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">5.5/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Orientação ao mercado</span>
+          <div class="bar-track"><div class="bar-fill" style="width:92%;background:#2e7d32;"></div></div>
+          <span style="color:#2e7d32;">9.2/10</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>Facilidade de implementação</span>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;background:#f9a825;"></div></div>
+          <span style="color:#f9a825;">6/10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARATIVE TABLE -->
+    <h3 style="color:#1b5e20; font-size:1.2em; font-weight:800; margin:36px 0 16px;">
+      📊 Matriz Comparativa das Três Alternativas
+    </h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Critério de Avaliação</th>
+            <th>🔬 Temática</th>
+            <th>🗺️ Regional</th>
+            <th>🌿 Por Produto/Cultura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-th">Especialização disciplinar</td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-low">Baixa</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Foco e responsabilização por cultura</td>
+            <td><span class="score-dot s-low">Baixo</span></td>
+            <td><span class="score-dot s-mid">Médio</span></td>
+            <td><span class="score-dot s-high">Alto</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Eficiência no uso de recursos</td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-low">Baixa</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Inovação e pesquisa básica</td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Orientação ao mercado/cadeia</td>
+            <td><span class="score-dot s-mid">Média</span></td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Sinergia entre culturas</td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+            <td><span class="score-dot s-low">Baixa</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Facilidade de implementação</td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-low">Baixa</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+          </tr>
+          <tr>
+            <td class="tag-th">Referência em empresas globais</td>
+            <td>Bayer, Solvay, DuPont</td>
+            <td>Microsoft Research, Corteva</td>
+            <td>CGIAR/CIMMYT, GE, Google</td>
+          </tr>
+          <tr>
+            <td class="tag-th">Adaptação ao contexto da Unidade</td>
+            <td><span class="score-dot s-high">Alta</span></td>
+            <td><span class="score-dot s-low">Baixa</span></td>
+            <td><span class="score-dot s-mid">Média</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======== SECTION 5: RECOMENDAÇÃO ======== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#fff8e1;">🏆</div>
+      Recomendação Estratégica
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="rec-box">
+      <h2>Recomendação: <span>Estrutura Matricial Híbrida</span><br>Temática + Coordenação por Produto/Cultura</h2>
+      <p>
+        Com base no benchmarking realizado e na análise das três alternativas, a recomendação é a adoção
+        de um <strong>modelo matricial híbrido</strong>: manutenção dos três Núcleos Temáticos como
+        <em>centros de excelência disciplinar</em> (Nugene, Renai e Sisagre), com a introdução simultânea
+        de <strong>Coordenadorias por Produto/Cultura</strong> com papel integrador e de interface com
+        mercado e cadeias produtivas.
+      </p>
+      <p>
+        Este modelo, praticado pela <strong>Syngenta</strong> (estrutura matricial funcional × projeto) e
+        inspirado no sistema <strong>CGIAR</strong> e na estrutura da <strong>Bayer CropScience</strong>,
+        permite que a Unidade mantenha a profundidade disciplinar enquanto ganha foco, responsabilização
+        e visibilidade por cultura. Cada coordenador de cultura atua como integrador e articulador de
+        projetos interdisciplinares, sem necessariamente gerir equipes fixas.
+      </p>
+      <div class="rec-steps">
+        <div class="rec-step">
+          <div class="step-num">01</div>
+          <h4>Manter os 3 Núcleos Temáticos</h4>
+          <p>Nugene, Renai e Sisagre como centros de excelência e infraestrutura disciplinar compartilhada</p>
+        </div>
+        <div class="rec-step">
+          <div class="step-num">02</div>
+          <h4>Criar Coordenadorias por Cultura</h4>
+          <p>Mandioca, Citros, Banana, Mamão e Abacaxi/Maracujá — cada uma com um pesquisador-coordenador</p>
+        </div>
+        <div class="rec-step">
+          <div class="step-num">03</div>
+          <h4>Matriz de Projetos Integrados</h4>
+          <p>Projetos de pesquisa vinculados a uma cultura e a um NT, com dupla subordinação coordenada</p>
+        </div>
+        <div class="rec-step">
+          <div class="step-num">04</div>
+          <h4>Revisão de Missões e Indicadores</h4>
+          <p>Indicadores de impacto tanto por disciplina (NT) quanto por cultura (cadeia produtiva)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATRIX VISUAL -->
+    <h3 style="color:#1b5e20; font-size:1.15em; font-weight:800; margin:36px 0 16px;">
+      🔀 Visualização do Modelo Matricial Híbrido Proposto
+    </h3>
+    <div class="matrix-visual">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="text-align:left; background:#1b5e20;">Dimensão</th>
+            <th>🧬 Mandioca</th>
+            <th>🍊 Citros</th>
+            <th>🍌 Banana</th>
+            <th>🍈 Mamão</th>
+            <th>🍍 Abacaxi / Maracujá</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-head">🌿 NUGENE<br><small style="font-weight:400;color:#666;">Genética e Variedades</small></td>
+            <td class="matrix-cell">Var. Biofortificadas</td>
+            <td class="matrix-cell">Resist. Greening</td>
+            <td class="matrix-cell">Resist. Sigatoka</td>
+            <td class="matrix-cell">Resist. Vírus</td>
+            <td class="matrix-cell">Novas Cultivares</td>
+          </tr>
+          <tr>
+            <td class="row-head">🌱 RENAI<br><small style="font-weight:400;color:#666;">Manejo dos Recursos Naturais</small></td>
+            <td class="matrix-cell">MIP + Solo</td>
+            <td class="matrix-cell">Controle Bio.</td>
+            <td class="matrix-cell">Adubação Orgânica</td>
+            <td class="matrix-cell">MIP Papaya</td>
+            <td class="matrix-cell">Bioherbicidas</td>
+          </tr>
+          <tr>
+            <td class="row-head">📦 SISAGRE<br><small style="font-weight:400;color:#666;">Sistemas e Valor Agregado</small></td>
+            <td class="matrix-cell">Amido Industrial</td>
+            <td class="matrix-cell">Pós-Colheita</td>
+            <td class="matrix-cell">Sist. Orgânicos</td>
+            <td class="matrix-cell">Minimamente Proc.</td>
+            <td class="matrix-cell">Polpas e Bebidas</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px; color:#888; margin-top:12px; font-style:italic;">
+        * Cada célula representa um projeto ou linha de pesquisa integrada entre um NT (linha) e uma cultura (coluna).
+        O coordenador de cultura gerencia a integração horizontal; o supervisor do NT garante a excelência disciplinar vertical.
+      </p>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <p>
+        <strong>📎 Por que NÃO adotar estrutura regional pura?</strong> A Unidade já é uma unidade central
+        especializada em culturas específicas. A dispersão regional sem base física adequada enfraqueceria
+        a massa crítica e a identidade científica, sem os ganhos que uma estrutura regional oferece apenas
+        quando há escritórios fisicamente estabelecidos nas regiões produtoras.
+      </p>
+    </div>
+
+    <div class="callout" style="margin-top:14px; background:#fff3e0; border-left-color:#ff8f00;">
+      <p style="color:#5d3900;">
+        <strong>⚠️ Condição de Sucesso:</strong> Para que o modelo matricial híbrido funcione, é essencial
+        que as responsabilidades e as relações de autoridade sejam claramente definidas — tanto dos supervisores
+        de NT quanto dos coordenadores de cultura. A ambiguidade de autoridade é o principal ponto de falha
+        de estruturas matriciais, conforme observado na literatura e nos casos das empresas analisadas.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======== SECTION 6: CONCLUSÃO ======== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#e8eaf6;">📝</div>
+      Conclusões e Próximos Passos
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="exec-box" style="border-left-color:#1565c0; background: linear-gradient(135deg,#e8eaf6,#f5f5ff);">
+      <h3 style="color:#1a237e;">📌 Síntese das Conclusões</h3>
+      <p>
+        O benchmarking com empresas líderes mundiais em pesquisa agrícola, tecnológica e industrial demonstra
+        que <strong>não existe um modelo único e superior</strong> — a melhor estrutura depende do tamanho
+        da equipe, da diversidade do portfólio e dos objetivos estratégicos da organização. No caso desta
+        Unidade de Pesquisa, as evidências apontam para:
+      </p>
+      <ul style="margin-top:12px; padding-left:20px; line-height:1.9; color:#333;">
+        <li>A <strong>estrutura temática</strong> (atual) preserva a excelência disciplinar e a eficiência de recursos, sendo a mais adequada para pesquisa básica e de plataforma;</li>
+        <li>A <strong>estrutura regional</strong> é inadequada para a realidade atual, geraria duplicação e fragmentação de conhecimento sem ganhos claros;</li>
+        <li>A <strong>estrutura por produto/cultura</strong> melhora o foco e a responsabilização, mas gera redundâncias e pode fragmentar a massa crítica;</li>
+        <li>O <strong>modelo matricial híbrido</strong> captura as vantagens das alternativas temática e por produto, sendo a solução mais alinhada às melhores práticas globais.</li>
+      </ul>
+    </div>
+
+    <h3 style="color:#1b5e20; font-size:1.1em; font-weight:800; margin:28px 0 14px;">🗓️ Roteiro de Implementação Sugerido</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fase</th>
+            <th>Ação</th>
+            <th>Prazo Sugerido</th>
+            <th>Responsável</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge green">Fase 1</span></td>
+            <td>Consulta interna e validação do modelo com pesquisadores dos três NTs</td>
+            <td>Mês 1–2</td>
+            <td>Chefia da Unidade</td>
+          </tr>
+          <tr>
+            <td><span class="badge blue">Fase 2</span></td>
+            <td>Definição das culturas-âncora e identificação de coordenadores por cultura</td>
+            <td>Mês 2–3</td>
+            <td>Comitê Técnico</td>
+          </tr>
+          <tr>
+            <td><span class="badge amber">Fase 3</span></td>
+            <td>Revisão das missões dos NTs e elaboração dos regulamentos de coordenação</td>
+            <td>Mês 3–4</td>
+            <td>Chefia + NTs</td>
+          </tr>
+          <tr>
+            <td><span class="badge purple">Fase 4</span></td>
+            <td>Revisão do portfólio de projetos e vinculação à matriz cultura × NT</td>
+            <td>Mês 4–6</td>
+            <td>Supervisores NT</td>
+          </tr>
+          <tr>
+            <td><span class="badge teal">Fase 5</span></td>
+            <td>Implementação piloto do modelo matricial com 2–3 culturas prioritárias</td>
+            <td>Mês 6–12</td>
+            <td>Chefia + Coord. Cultura</td>
+          </tr>
+          <tr>
+            <td><span class="badge orange">Fase 6</span></td>
+            <td>Avaliação dos resultados e ajuste do modelo antes da implantação plena</td>
+            <td>Mês 12–18</td>
+            <td>Chefia da Unidade</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <p>
+    <strong>Relatório Gerencial Estratégico</strong> · Unidade de Pesquisa em Mandioca e Fruticultura Tropical<br>
+    Elaborado com base em benchmarking de empresas globais de referência · Março de 2026<br>
+    <span style="opacity:0.6; font-size:12px;">
+      Referências: Bayer AG, Syngenta Group, Corteva Agriscience, DuPont, Google/Alphabet, Microsoft Research, General Electric, Solvay,
+      CGIAR/CIMMYT, Embrapa (Modelo SEG). Uso restrito à direção da Unidade.
+    </span>
+  </p>
+</footer>
+
+</body>
+</html>
